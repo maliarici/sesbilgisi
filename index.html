@@ -2,250 +2,274 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Safsata Türünü Bul</title>
+<title>Ses Bilgisi Testi</title>
 
-  <!-- Chrome sekme ikonu -->
-  <link rel="icon" type="image/x-icon" href="./gantep.ico?v=2">
+<style>
+  :root {
+    --mor: #69346f;
+    --yesil: #17803b;
+    --kirmizi: #cf3030;
+  }
 
-  <style>
-    :root {
-      --mor: #69346f;
-      --yesil: #17803b;
-      --kirmizi: #cf3030;
-    }
+  * {
+    box-sizing: border-box;
+  }
 
-    * {
-      box-sizing: border-box;
-    }
+  body {
+    margin: 0;
+    background: #f7f5f8;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+  }
 
-    body {
-      margin: 0;
-      background: #f7f5f8;
-      color: #222;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+  main {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 24px 18px 50px;
+  }
 
+  .status {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    box-shadow: 0 3px 12px #0000000b;
+  }
+
+  .bar {
+    height: 9px;
+    background: #e8dfeb;
+    border-radius: 100px;
+    overflow: hidden;
+    margin: 12px 0 22px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--mor);
+    transition: width .25s ease;
+  }
+
+  .case {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #0000000b;
+  }
+
+  .section-name {
+    color: var(--mor);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 14px;
+  }
+
+  .case p {
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.65;
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  .options {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 3px solid #ded5e1;
+    border-radius: 12px;
+    background: white;
+    color: #222;
+    cursor: pointer;
+    font-size: 17px;
+    line-height: 1.5;
+    text-align: left;
+    box-shadow: 0 3px 10px #0000000b;
+    transition:
+      border-color .2s,
+      background-color .2s,
+      transform .15s;
+  }
+
+  .letter {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    height: 34px;
+    background: #eee7f0;
+    color: var(--mor);
+    border-radius: 8px;
+    font-weight: bold;
+  }
+
+  .option:not(:disabled):not(.wrong):hover {
+    border-color: var(--mor);
+    transform: translateY(-2px);
+  }
+
+  .option:focus-visible,
+  .next:focus-visible {
+    outline: 3px solid #4b9aff;
+    outline-offset: 3px;
+  }
+
+  .option.wrong {
+    background: #ffdddd;
+    border-color: var(--kirmizi);
+    box-shadow: 0 0 0 2px #f5b5b5;
+  }
+
+  .option.wrong .letter {
+    background: var(--kirmizi);
+    color: white;
+  }
+
+  .option.correct {
+    background: #e7f8eb;
+    border-color: var(--yesil);
+    box-shadow: 0 0 0 2px #b8eac7;
+  }
+
+  .option.correct .letter {
+    background: var(--yesil);
+    color: white;
+  }
+
+  .option:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+
+  .feedback {
+    min-height: 24px;
+    margin: 16px 0 0;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .feedback.good {
+    color: var(--yesil);
+  }
+
+  .feedback.bad {
+    color: var(--kirmizi);
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .next {
+    background: var(--mor);
+    color: white;
+    padding: 14px 25px;
+    border: 0;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+  }
+
+  .next:disabled {
+    background: #aaa4ae;
+    cursor: not-allowed;
+  }
+
+  .finish {
+    display: none;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 22px;
+    box-shadow: 0 3px 12px #0000000b;
+  }
+
+  .finish h2 {
+    color: var(--mor);
+    font-size: 28px;
+  }
+
+  .finish p {
+    font-size: 21px;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .perfect-message {
+    color: var(--yesil);
+    font-weight: bold;
+    font-size: 24px !important;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  th, td {
+    border: 1px solid #ded5e1;
+    padding: 10px;
+    text-align: left;
+  }
+
+  th {
+    background: #eee7f0;
+    color: var(--mor);
+  }
+
+  @media (max-width: 550px) {
     main {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 24px 18px 50px;
-    }
-
-    .status {
-      background: white;
-      border-radius: 14px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-weight: 700;
-      box-shadow: 0 3px 12px #0000000b;
-    }
-
-    .bar {
-      height: 9px;
-      background: #e8dfeb;
-      border-radius: 100px;
-      overflow: hidden;
-      margin: 12px 0 22px;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0;
-      background: var(--mor);
-      transition: width .25s ease;
+      padding: 16px 12px 36px;
     }
 
     .case {
-      background: white;
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 3px 12px #0000000b;
+      padding: 18px;
     }
 
-    .case p {
-      font-size: clamp(17px, 2vw, 20px);
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* Görsel butonlar */
-
-    .options {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-      align-items: stretch;
+    .status {
+      padding: 13px 14px;
+      font-size: 14px;
     }
 
     .option {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px;
-      border: 3px solid #ded5e1;
-      border-radius: 12px;
-      background: white;
-      cursor: pointer;
-      min-width: 0;
-      box-shadow: 0 3px 10px #0000000b;
-      transition:
-        border-color .2s,
-        background-color .2s,
-        transform .15s;
+      padding: 10px 12px;
+      border-width: 2px;
+      font-size: 15px;
     }
-
-    .option:not(:disabled):not(.wrong):hover {
-      border-color: var(--mor);
-      transform: translateY(-2px);
-    }
-
-    .option:focus-visible,
-    .next:focus-visible {
-      outline: 3px solid #4b9aff;
-      outline-offset: 3px;
-    }
-
-    .option img {
-      display: block;
-      width: 100%;
-      height: 145px;
-      object-fit: contain;
-    }
-
-    /* Yanlış seçim */
-
-    .option.wrong {
-      background: #ffdddd;
-      border-color: var(--kirmizi);
-      box-shadow: 0 0 0 2px #f5b5b5;
-    }
-
-    /* Doğru seçim */
-
-    .option.correct {
-      background: #e7f8eb;
-      border-color: var(--yesil);
-      box-shadow: 0 0 0 2px #b8eac7;
-    }
-
-    .option:disabled {
-      cursor: default;
-      opacity: 1;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      margin-top: 24px;
-    }
-
-    .next {
-      background: var(--mor);
-      color: white;
-      padding: 14px 25px;
-      border: 0;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 17px;
-      cursor: pointer;
-    }
-
-    .next:disabled {
-      background: #aaa4ae;
-      cursor: not-allowed;
-    }
-
-    /* Sonuç ekranı */
-
-    .finish {
-      display: none;
-      background: white;
-      border-radius: 16px;
-      text-align: center;
-      padding: 35px 20px;
-      margin-top: 22px;
-      box-shadow: 0 3px 12px #0000000b;
-    }
-
-    .finish h2 {
-      color: var(--mor);
-      font-size: 28px;
-    }
-
-    .finish p {
-      font-size: 21px;
-      line-height: 1.6;
-    }
-
-    .perfect-message {
-      color: var(--yesil);
-      font-weight: bold;
-      font-size: 24px !important;
-    }
-
-    /* Tablet: 3 + 3 */
-
-    @media (max-width: 850px) {
-      .options {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .option img {
-        height: 145px;
-      }
-    }
-
-    /* Telefon: 3 + 3 */
-
-    @media (max-width: 550px) {
-      main {
-        padding: 16px 12px 36px;
-      }
-
-      .case {
-        padding: 18px;
-      }
-
-      .status {
-        padding: 13px 14px;
-        font-size: 14px;
-      }
-
-      .options {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
-      }
-
-      .option {
-        padding: 3px;
-        border-width: 2px;
-        border-radius: 9px;
-      }
-
-      .option img {
-        width: 100%;
-        height: 115px;
-        object-fit: contain;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 
 <body>
 
 <main>
 
-  <!-- Durum ve puan -->
-
   <section class="status">
-    <span id="counter">Durum 1 / 14</span>
+    <span id="counter">Soru 1 / 45</span>
     <span id="score">İlk denemede doğru: 0</span>
   </section>
 
@@ -253,15 +277,17 @@
     <div class="bar-fill" id="barFill"></div>
   </div>
 
-  <!-- Oyun -->
-
   <section id="game">
 
     <article class="case">
+      <div id="sectionName" class="section-name"></div>
       <p id="caseText"></p>
+      <div id="questionTable"></div>
     </article>
 
     <div id="options" class="options"></div>
+
+    <p id="feedback" class="feedback" aria-live="polite"></p>
 
     <div class="actions">
       <button id="next" class="next" disabled>
@@ -271,11 +297,11 @@
 
   </section>
 
-  <!-- Sonuç -->
-
   <section id="finish" class="finish">
 
-        <p id="result"></p>
+    <h2>Test Tamamlandı</h2>
+
+    <p id="result"></p>
 
     <button id="restart" class="next">
       Yeniden Başla
@@ -287,311 +313,861 @@
 
 <script>
 
-  // ALTI GÖRSEL
+// =====================================
+// 45 SORU
+// =====================================
 
-  const types = [
-    {
-      key: "adam-karalama",
-      name: "Ad Hominem",
-      image: "adam-karalama.png"
-    },
-    {
-      key: "aceleci-genelleme",
-      name: "Aceleci Genelleme",
-      image: "aceleci-genelleme.png"
-    },
-    {
-      key: "cimbizlama",
-      name: "Cımbızlama",
-      image: "cimbizlama.png"
-    },
-    {
-      key: "korkuluk",
-      name: "Korkuluk",
-      image: "korkuluk.png"
-    },
-    {
-      key: "yanlis-ikilem",
-      name: "Yanlış İkilem",
-      image: "yanlis-ikilem.png"
-    },
-    {
-      key: "safsata-yok",
-      name: "Safsata Yok",
-      image: "safsata-yok.png"
-    }
-  ];
+const questions = [
 
-  // 14 YENİ DURUM
+  // TEST 1 — SES BİLGİSİ
 
-  const situations = [
+  {
+    text: `Hangi sözcükte hem ünlü düşmesi hem de ünsüz yumuşaması vardır?`,
+    options: [
+      "Hissettiğim",
+      "Burnundan",
+      "Kayboldu",
+      "Küçücük",
+      "Gönlümde"
+    ],
+    answer: "C"
+  },
 
-    {
-      text: "Bir üniversitenin faaliyet raporunda, kütüphaneden ödünç alınan kitap sayısının önceki yıla göre %28 arttığı belirtiliyor. Yönetim, bu artışı kütüphanenin giderek daha fazla öğrenciye ulaştığının bir göstergesi olarak nitelendiriyor. Raporun ek tabloları incelendiğinde kütüphaneden yararlanan öğrenci sayısında %10’a yakın bir azalma olduğu ve ödünç alma işlemlerinin daha küçük bir öğrenci grubunda yoğunlaştığı görülüyor.",
-      answer: "cimbizlama"
-    },
+  {
+    text: `“Sabahın erken saatlerinde uyandığımda (I) göğsümde (II) tuhaf bir ağrı hissettim (III). Pencereyi açtım (IV) ve bir an dengemi kaybettim (V).”
 
-    {
-      text: "Bir mimarlık firmasının hazırladığı meydan düzenleme projesi kamuoyunda tartışılıyor. Yerel gazeteden bir köşe yazarı, firmanın yöneticisinin geçmişte hakkında usulsüzlük iddiaları bulunan bir şirketin eski yöneticisiyle aynı dernekte görev yaptığını yazıyor. Yazar, bu bağlantının projenin hangi amaçlara hizmet ettiğini anlamak için yeterli olduğunu ve rapordaki teknik gerekçeleri incelemenin bütünüyle gereksiz olduğunu savunuyor.",
-      answer: "adam-karalama"
-    },
+Numaralanmış sözcüklerin hangisinde diğerlerinden daha fazla farklı ses olayı vardır?`,
+    options: ["I", "II", "III", "IV", "V"],
+    answer: "E"
+  },
 
-    {
-      text: "Bir grup akademisyen, üniversitelerde zorunlu devam uygulamasının sağlık sorunları, çalışma zorunluluğu ve bireysel öğrenme farklılıkları dikkate alınarak yeniden düzenlenmesini öneriyor. Üniversite senatosunda bu konu görüşülürken bir üye söz alıyor ve öğrencilerin yalnızca sınavlara girip diploma almasını esas alan bir üniversite anlayışının akademik disiplini ortadan kaldıracağını savunarak öneriye karşı çıkıyor.",
-      answer: "korkuluk"
-    },
+  {
+    text: `Hangi sözcükte ünlü daralması yoktur?`,
+    options: [
+      "Söylüyor",
+      "Bekliyor",
+      "Yiyecek",
+      "Okuyor",
+      "Anlamıyor"
+    ],
+    answer: "D"
+  },
 
-    {
-      text: "Bir öğretim üyesi, derslerde telefon kullanımının sınırlandırılması gerektiğini, ancak bazı eğitim etkinliklerinde telefonlardan yararlanılabileceğini savunuyor. Bölüm yönetiminden bir başka akademisyen ise telefon kullanımına getirilen kısmi sınırlamaların dikkat sorununu çözmeyeceğini belirtiyor. Ona göre üniversitenin, telefonları dersliklerden tamamen uzaklaştırarak akademik disiplini koruması gerekiyor. Aksi takdirde öğrencilerin dikkatinin dağılmasının kaçınılmaz olduğunu savunuyor.",
-      answer: "yanlis-ikilem"
-    },
+  {
+    text: `Hangi sözcük çiftinde aynı ses olayı gerçekleşmemiştir?`,
+    options: [
+      "Affetmek – Zannetmek",
+      "Küçücük – Ufacık",
+      "Aklım – Fikrim",
+      "Ağacı – Rengi",
+      "Gencecik – Küçücük"
+    ],
+    answer: "E"
+  },
 
-    {
-      text: "Bir ekonomi yorumcusu, son aylarda iki büyük restoran zincirinin müşteri şikâyetlerinde belirgin bir artış yaşandığına dikkat çekiyor. Bu işletmelerdeki hizmet sorunlarını değerlendirdikten sonra ülkedeki restoran sektörünün genel olarak müşteri memnuniyetini önemsememeye başladığından söz ediyor. Ayrıca bu durumun sektörde çalışanların mesleki sorumluluk anlayışındaki gerilemeyi gösterdiğini ileri sürüyor.",
-      answer: "aceleci-genelleme"
-    },
+  {
+    text: `“Çocuğun küçücük ellerini tuttuğumda kalbimin hızla çarptığını hissettim.”
 
-    {
-      text: "Bir akademisyen, dersinde öğrencilerin araştırmalarında kullandıkları kaynakların doğruluğunu mutlaka kontrol etmeleri gerektiğini söylüyor. Öğrencilerden biri, akademisyenin birkaç yıl önce yayımladığı bir makalede birçok kaynak hatası yaptığını dile getiriyor. Akademisyenin kendi çalışmalarında bile bu kurala uymadığına dikkat çeken öğrenci, bu önerilerin ciddiye alınamayacağını ileri sürüyor.",
-      answer: "adam-karalama"
-    },
+Bu cümlede aşağıdaki ses olaylarından hangisi yoktur?`,
+    options: [
+      "Ünsüz yumuşaması",
+      "Ünsüz düşmesi",
+      "Ünsüz benzeşmesi",
+      "Ünsüz türemesi",
+      "Ünlü daralması"
+    ],
+    answer: "E"
+  },
 
-    {
-      text: "Belediyenin düzenlediği ulaşım ve trafik toplantısında şehir plancısı, şehir merkezindeki bir caddenin hafta sonları belirli saatlerde araç trafiğine kapatılmasını öneriyor. Esnaf temsilcisi, önerinin yayalar açısından bazı yararlar sağlayabileceğini kabul ediyor. Ancak aynı saatlerde bölgedeki işletmelere mal teslimatı yapıldığını ve araç girişinin sınırlandırılmasının bu işletmelerin faaliyetlerini zorlaştırabileceğini belirtiyor. Bu nedenle önerilen saatlerin yeniden değerlendirilmesini ve teslimat araçları için belirli düzenlemeler yapılmasını istiyor.",
-      answer: "safsata-yok"
-    },
+  {
+    text: `Hangi sözcük büyük ünlü uyumuna uyduğu hâlde küçük ünlü uyumuna uymaz?`,
+    options: [
+      "Gökyüzü",
+      "Yağmur",
+      "Kitap",
+      "Çiçekçi",
+      "Kelebek"
+    ],
+    answer: "B"
+  },
 
-    {
-      text: "Bir belediye, yeni ulaşım hattının başarısını değerlendirmek amacıyla yolcu memnuniyeti araştırması yapıyor. Sabah saatlerinde hattı kullanan yolcuların büyük çoğunluğu hizmetten memnun olduğunu belirtiyor. Ancak akşam saatlerinde sefer yetersizliği ve uzun bekleme süreleri nedeniyle ciddi şikâyetler ortaya çıkıyor. Belediyenin konuya ilişkin yayımladığı videoda ise, vatandaşlarla yapılan röportajların genellikle sabah saatlerindeki seferlere ilişkin olduğu görülüyor.",
-      answer: "cimbizlama"
-    },
+  {
+    text: `Hangi sözcükte hem ünsüz benzeşmesi hem de ünsüz yumuşaması gerçekleşmiştir?`,
+    options: [
+      "Gittiğimiz",
+      "Kitabımız",
+      "Başlıyor",
+      "Sınıftan",
+      "Ağzımız"
+    ],
+    answer: "A"
+  },
 
-    {
-      text: "Mahallede yeni bir park yapılması gerektiğini savunan esnaf, bölgede çocukların güvenle oynayabileceği alanların yetersizliğine dikkat çekiyor. Ancak esnafın dükkânının parkın yapılması planlanan alana yakın olduğunu öğrenen bir mahalle sakini, bu önerinin yalnızca ticari kazanç beklentisinden kaynaklandığını savunarak bu fikre karşı çıkıyor.",
-      answer: "adam-karalama"
-    },
+  {
+    text: `Hangi sözcük ünlüyle başlayan bir ek aldığında ünsüz yumuşamasına uğramaz?`,
+    options: [
+      "Yurt",
+      "Renk",
+      "Kanıt",
+      "Dip",
+      "Geçit"
+    ],
+    answer: "C"
+  },
 
-    {
-      text: "Bir rehabilitasyon merkezinde taburculuk sonrası hasta takibinin nasıl yürütüleceği tartışılıyor. Birim sorumlusu, mevcut personelle bütün hastalara haftalık yüz yüze seans sağlamanın mümkün olmadığını belirtiyor. Kişiye özgü rehabilitasyondan söz edebilmek için her hastanın düzenli olarak bire bir izlenmesi gerektiğini, bunun sağlanamadığı koşullarda ise bütün hastalara aynı ev egzersiz programının verilmesinin daha tutarlı olacağını savunuyor.",
-      answer: "yanlis-ikilem"
-    },
+  {
+    text: `I. Sapasağlam
+II. Biricik
+III. Küçücük
+IV. Daracık
+V. Azıcık
 
-    {
-      text: "Bir hastanenin fizyoterapi biriminde, nörolojik rehabilitasyon uygulamalarının yeniden düzenlenmesi tartışılıyor. Bir grup fizyoterapist, belirli hastalarda egzersiz yoğunluğunun yalnızca standart protokollere göre değil, hastanın yorgunluğu, klinik durumu ve günlük performansı dikkate alınarak ayarlanmasını öneriyor. Başka bir uzman ise rehabilitasyonun nesnel ölçütlere dayanması gerektiğini vurgulayarak hastaların o günkü isteklerine göre şekillenen bir tedavi anlayışının bilimsel standartları zayıflatacağını ileri sürüyor.",
-      answer: "korkuluk"
-    },
+Numaralanmış sözcüklerin hangilerinde ünlü türemesi vardır?`,
+    options: [
+      "I ve III",
+      "II ve IV",
+      "I, II ve III",
+      "II, III ve V",
+      "I, II, IV ve V"
+    ],
+    answer: "E"
+  },
 
-    {
-      text: "Bir fizyoterapi merkezinde, hastaların evde yapmaları gereken hareketleri daha iyi hatırlamaları için resimli bir egzersiz kitapçığı hazırlanıyor. Kitapçığı kullanan 24 hastanın 18'i hareketleri daha kolay hatırladığını, altısı ise bazı hareketleri uygularken zorlandığını belirtiyor. Sorumlu fizyoterapist, sonuçların kitapçığın hasta eğitimine katkı sağlayabilecek önemli bir çalışma olduğunu ileri sürüyor. Bununla birlikte kitapçığın daha geniş bir hasta grubunda denenmesini ve anlaşılmayan bölümlerin yeniden düzenlenmesini istiyor.",
-      answer: "safsata-yok"
-    },
+  {
+    text: `“Kaybettiğim yılların ardından geçmişimi düşünüyor, yaptığım hataları affetmeye çalışıyordum.”
 
-    {
-      text: "Bir rehabilitasyon merkezi, kronik diz ağrısı yaşayan hastalar için geliştirdiği egzersiz programının sonuçlarını bir kongrede sunuyor. Sunumda, programa katılan hastaların altıncı haftadaki ağrı puanlarının başlangıca göre belirgin biçimde azaldığı vurgulanıyor. Araştırmanın ayrıntılı sonuçlarında ise on ikinci haftada karşılaştırma grubuyla anlamlı bir fark bulunmadığı ve günlük yaşam aktivitelerine ilişkin ölçümlerde iki grup arasında belirgin bir üstünlük görülmediği belirtiliyor. Merkez, sunumun sonuç bölümünde programın rehabilitasyon başarısını artırdığını savunuyor.",
-      answer: "cimbizlama"
-    },
+Bu cümledeki ses olaylarından hangisi yanlış örneklendirilmiştir?`,
+    options: [
+      "Kaybettiğim → Ünlü düşmesi",
+      "Kaybettiğim → Ünsüz benzeşmesi",
+      "Yaptığım → Ünsüz yumuşaması",
+      "Affetmeye → Ünsüz türemesi",
+      "Düşünüyor → Ünlü daralması"
+    ],
+    answer: "E"
+  },
 
-    {
-      text: "Bir üniversitenin fizyoterapi bölümünde kronik bel ağrısına yönelik takip programları tartışılıyor. Bir öğretim üyesi, hastaların belirli aralıklarla yeniden değerlendirilmesini ve egzersiz programlarının bu değerlendirmelere göre güncellenmesini öneriyor. Toplantıya katılan başka bir akademisyen, öneriyi sunan kişinin aynı zamanda özel bir rehabilitasyon merkezinde ücretli takip hizmetleri verdiğini öne sürüyor. Bu durumun önerinin arkasındaki asıl amacı ortaya koyduğunu belirterek sunulan bilimsel gerekçelerden önce öneriyi geliştiren kişinin konumunun dikkate alınması gerektiğine dikkat çekiyor.",
-      answer: "adam-karalama"
-    }
+  // TEST 2 — İLERİ DÜZEY SES BİLGİSİ
 
-  ];
+  {
+    text: `“Kaybettiğimiz değerlerin farkına vardığımızda onları yeniden kazanmanın sandığımızdan çok daha güç olduğunu hissettik.”
 
-  // OYUN DEĞİŞKENLERİ
+Bu cümlede ünlü düşmesi, ünsüz yumuşaması, ünsüz benzeşmesi, ünsüz türemesi, ünlü daralması ve ünsüz düşmesi olaylarından kaç farklı türün örneği vardır?`,
+    options: ["2", "3", "4", "5", "6"],
+    answer: "C"
+  },
 
-  let index = 0;
-  let firstTryCorrect = 0;
-  let attemptedWrong = false;
-  let solved = false;
+  {
+    text: `Hangi sözcükte ünlü daralması diğerlerinden farklı bir biçimbirimde gerçekleşmiştir?`,
+    options: [
+      "Bekliyor",
+      "Söylüyor",
+      "Anlamıyor",
+      "Özlüyor",
+      "Başlıyor"
+    ],
+    answer: "C"
+  },
 
-  const counter = document.getElementById("counter");
-  const score = document.getElementById("score");
-  const barFill = document.getElementById("barFill");
-  const caseText = document.getElementById("caseText");
-  const options = document.getElementById("options");
-  const next = document.getElementById("next");
+  {
+    text: `Hangi sözcükte üç farklı ses olayı bir arada gerçekleşmiştir?`,
+    options: [
+      "Küçücük",
+      "Hissetti",
+      "Burnumdan",
+      "Kaybettiğim",
+      "Ağacımızdan"
+    ],
+    answer: "D"
+  },
 
-  // DURUMU GÖSTER
+  {
+    text: `I. Yalnız
+II. Yanlış
+III. Çevrilmek
+IV. Kahvaltı
+V. Gönlüm
 
-  function showSituation() {
+Hangi sözcükte ünlü düşmesi iki sözcüğün birleşmesi sonucunda gerçekleşmiştir?`,
+    options: ["I", "II", "III", "IV", "V"],
+    answer: "D"
+  },
 
-    solved = false;
-    attemptedWrong = false;
-    next.disabled = true;
+  {
+    text: `“İnsan, geçmişte yaptığı hataları düşündükçe geleceğe daha dikkatli bakmayı öğreniyor.”
 
-    next.textContent =
-      index === situations.length - 1
-        ? "Sonucu Gör →"
-        : "Sonraki";
+Bu cümleyle ilgili aşağıdaki yargılardan hangisi yanlıştır?`,
+    options: [
+      "“Geçmişte” sözcüğünde ünsüz benzeşmesi vardır.",
+      "“Yaptığı” sözcüğünde iki farklı ses olayı vardır.",
+      "“Düşündükçe” sözcüğünde ünsüz benzeşmesi vardır.",
+      "“Geleceğe” sözcüğünde ünsüz yumuşaması vardır.",
+      "“Öğreniyor” sözcüğünde ünlü daralması vardır."
+    ],
+    answer: "E"
+  },
 
-    counter.textContent =
-      `Durum ${index + 1} / ${situations.length}`;
+  {
+    text: `Hangi seçenekteki sözcüklerin üçü de büyük ünlü uyumuna uymakta, küçük ünlü uyumuna uymamaktadır?`,
+    options: [
+      "Yağmur – Kavun – Çamur",
+      "Kabuk – Yumurta – Avuç",
+      "Kavun – Yorgun – Savurmak",
+      "Yağmur – Odun – Kavuşmak",
+      "Avuç – Çocuk – Kabuk"
+    ],
+    answer: "A"
+  },
 
-    score.textContent =
-      `İlk denemede doğru: ${firstTryCorrect}`;
+  {
+    text: `I. Deyince
+II. Yiyecek
+III. Diyerek
+IV. Deyip
+V. Yiyince
+VI. Bekleyerek
 
-    barFill.style.width =
-      `${index / situations.length * 100}%`;
+Hangi sözcüklerde yazıya yansıyan ünlü daralması vardır?`,
+    options: [
+      "I, II ve IV",
+      "II, III ve V",
+      "I, III ve VI",
+      "II, IV ve V",
+      "III, V ve VI"
+    ],
+    answer: "B"
+  },
 
-    caseText.textContent = situations[index].text;
+  {
+    text: `“Küçücük bir odada, sıcacık sobanın yanında oturmuş, biricik kardeşimin gelişini bekliyordum.”
 
-    options.replaceChildren();
+Bu cümledeki ses olaylarıyla ilgili hangi yargı yanlıştır?`,
+    options: [
+      "İki farklı sözcükte ünsüz düşmesi vardır.",
+      "“Biricik” sözcüğünde ünlü türemesi vardır.",
+      "“Bekliyordum” sözcüğünde ünlü daralması vardır.",
+      "“Sobanın” sözcüğünde kaynaştırma ünsüzü vardır.",
+      "“Gelişini” sözcüğünde ünsüz yumuşaması vardır."
+    ],
+    answer: "E"
+  },
 
-    types.forEach(type => {
+  {
+    text: `Hangi çiftte birinci sözcük tek heceli olmasına rağmen yumuşamakta, ikinci sözcük ise çok heceli olmasına rağmen yumuşamamaktadır?`,
+    options: [
+      "Saç – Kanat",
+      "Kurt – Geçit",
+      "Gök – Bulut",
+      "Kök – Anıt",
+      "Uç – Kazanç"
+    ],
+    answer: "C"
+  },
 
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "option";
-      button.setAttribute("aria-label", type.name);
+  {
+    text: `“Kaybettiğini (I) düşündüğü (II) fırsatları yeniden elde etmek isteyen genç, küçücük (III) ayrıntıları bile dikkatle inceliyor (IV), yaptığı hataları affettiği (V) insanlarla yeniden görüşüyordu.”
 
-      const img = document.createElement("img");
-      img.src = type.image;
-      img.alt = type.name;
+Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla hangi seçenekte doğru verilmiştir? Kaynaştırma ünsüzlerini saymayınız.`,
+    options: [
+      "3 – 1 – 1 – 1 – 3",
+      "2 – 2 – 1 – 1 – 3",
+      "3 – 1 – 2 – 1 – 2",
+      "3 – 2 – 1 – 2 – 3",
+      "2 – 1 – 2 – 1 – 3"
+    ],
+    answer: "A"
+  },
 
-      button.append(img);
+  // TEST 3 — SES BİLGİSİ VE YAZIM
 
-      button.addEventListener("click", () => {
-        choose(type.key, button);
-      });
+  {
+    text: `/e/ ünlüsü sırasıyla yuvarlaklaşır, daralır, art damaksıllaşır ve düzleşirse hangi ünlüye dönüşür?`,
+    options: ["a", "ı", "i", "u", "ü"],
+    answer: "B"
+  },
 
-      options.append(button);
+  {
+    text: `Hangi ünsüz çifti yalnızca ötümlülük ve ötümsüzlük bakımından birbirinden ayrılır?`,
+    options: [
+      "m – n",
+      "s – ş",
+      "f – v",
+      "p – m",
+      "t – k"
+    ],
+    answer: "C"
+  },
 
-    });
+  {
+    text: `Hangi sözcüğün bütün ünlüleri ön damaksıl, yuvarlak ve dardır?`,
+    options: [
+      "Görüntü",
+      "Üzüntülü",
+      "Ölümsüz",
+      "Gözlükçü",
+      "Düşünceli"
+    ],
+    answer: "B"
+  },
+
+  {
+    text: `Hangi ses değişiminde ünlünün üç temel niteliği de değişmiştir?`,
+    options: [
+      "a → ü",
+      "e → ö",
+      "ı → u",
+      "o → ü",
+      "i → a"
+    ],
+    answer: "A"
+  },
+
+  {
+    text: `“Çift dudak, ötümlü, süreksiz-patlayıcı, ağız ünsüzü” özelliklerini taşıyan ses birimi hangisidir?`,
+    options: ["m", "p", "v", "b", "d"],
+    answer: "D"
+  },
+
+  {
+    text: `Hangi sözcük büyük ünlü uyumuna aykırı olduğu hâlde küçük ünlü uyumuna uygundur?`,
+    options: [
+      "Yağmur",
+      "Çamur",
+      "Kardeş",
+      "Kavun",
+      "Boyunduruk"
+    ],
+    answer: "C"
+  },
+
+  {
+    text: `Hangi sözcükte ünlü daralması olumsuzluk ekinin şimdiki zaman ekiyle birleşmesi sonucunda gerçekleşmiştir?`,
+    options: [
+      "Dinliyor",
+      "Oynuyor",
+      "Söylüyor",
+      "Bilmiyor",
+      "Bekliyor"
+    ],
+    answer: "D"
+  },
+
+  {
+    text: `/ö/ ünlüsünün yalnızca dilin yatay konumu ve ağız açıklığı bakımından özellikleri değiştirilirse hangi ünlü elde edilir?`,
+    options: ["a", "e", "u", "ü", "ı"],
+    answer: "C"
+  },
+
+  {
+    text: `Hangi sözcüğün bütün ünsüzleri ötümsüzdür?`,
+    options: [
+      "Çiftlik",
+      "Taşkın",
+      "Şefkat",
+      "Sessiz",
+      "Keskin"
+    ],
+    answer: "C"
+  },
+
+  {
+    text: `“Devir- → devril-” örneğindeki ses olayı, oluşum nedeni bakımından hangisiyle aynıdır?`,
+    options: [
+      "Af + et- → affet-",
+      "Çevir- + il- → çevril-",
+      "Kahve + altı → kahvaltı",
+      "Küçük + cük → küçücük",
+      "His + et- → hisset-"
+    ],
+    answer: "B"
+  },
+
+  {
+    text: `Aşağıdaki sözcüklerden hangisinin yazımı yanlıştır?`,
+    options: [
+      "Entelektüel",
+      "Laboratuvar",
+      "Mütevazı",
+      "İnsiyatif",
+      "Doküman"
+    ],
+    answer: "D"
+  },
+
+  {
+    text: `Hangi seçenekte her iki sözcüğün de yazımı yanlıştır?`,
+    options: [
+      "Egzoz – Şoför",
+      "Orjinal – Süpriz",
+      "Herkes – Yanlız",
+      "Kirpik – Kibrit",
+      "Dinazor – Koleksiyon"
+    ],
+    answer: "B"
+  },
+
+  {
+    text: `Hangi cümlede düzeltme işareti yanlış kullanılmıştır?`,
+    options: [
+      "Bu yörede eski âdetler yaşatılıyor.",
+      "Hâlâ senden haber bekliyorum.",
+      "Toplantıya üç âdet dosya getirdi.",
+      "Askerî okula başvurmak istiyordu.",
+      "Resmî işlemler henüz tamamlanmadı."
+    ],
+    answer: "C"
+  },
+
+  {
+    text: `Hangi sözcük çiftinde düzeltme işareti, sözcüklerin anlamlarını birbirinden ayırmak amacıyla kullanılmamıştır?`,
+    options: [
+      "Hala – Hâlâ",
+      "Adet – Âdet",
+      "Alem – Âlem",
+      "Kar – Kâr",
+      "Kâğıt – Kâtip"
+    ],
+    answer: "E"
+  },
+
+  {
+    text: `Hangi ses birimi /ş/ sesiyle oluşum yeri ve oluşum biçimi bakımından aynı, ses tellerinin titreşimi bakımından farklıdır?`,
+    options: ["s", "z", "ç", "j", "c"],
+    answer: "D"
+  },
+
+  // TEST 4 — KARMA SORULAR
+
+  {
+    text: `/i/ → X → /o/ → Y → /ı/
+
+Her aşamada ünlünün yalnızca bir niteliği değişmektedir. X ve Y yerine hangi ünlüler gelmelidir?`,
+    options: [
+      "ü – a",
+      "e – u",
+      "ö – a",
+      "ı – u",
+      "Yukarıdakilerin hiçbiri"
+    ],
+    answer: "E"
+  },
+
+  {
+    text: `Hangi sözcüğün özellikleri yanlış gösterilmiştir?
+
+(+ uygun, − aykırı)`,
+
+    table: `
+      <table>
+        <thead>
+          <tr>
+            <th>Sözcük</th>
+            <th>Büyük ünlü uyumu</th>
+            <th>Küçük ünlü uyumu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>I. Kavuk</td><td>+</td><td>−</td></tr>
+          <tr><td>II. Elma</td><td>−</td><td>+</td></tr>
+          <tr><td>III. Yürek</td><td>+</td><td>+</td></tr>
+          <tr><td>IV. Çamur</td><td>−</td><td>−</td></tr>
+          <tr><td>V. Yumurta</td><td>+</td><td>+</td></tr>
+        </tbody>
+      </table>
+    `,
+
+    options: ["I", "II", "III", "IV", "V"],
+    answer: "D"
+  },
+
+  {
+    text: `/m/, /n/, /b/, /d/, /z/ ses birimlerinin tamamında bulunan ortak özellik hangisidir?`,
+    options: [
+      "Sürekli olmaları",
+      "Geniz ünsüzü olmaları",
+      "Ötümlü olmaları",
+      "Aynı noktada boğumlanmaları",
+      "Patlayıcı olmaları"
+    ],
+    answer: "C"
+  },
+
+  {
+    text: `Bir öğrenci aşağıdaki çözümlemelerin hangisinde hata yapmıştır?
+
+I. Zannetti → Ünsüz türemesi ve benzeşmesi
+II. Çevrildi → Ünlü düşmesi
+III. Okuyacak → Ünlü daralması
+IV. Geçidi → Ünsüz yumuşaması
+V. Seçkin → Ünsüz benzeşmesi`,
+    options: ["I", "II", "III", "IV", "V"],
+    answer: "C"
+  },
+
+  {
+    text: `Türkçenin ses özellikleriyle ilgili hangi bilgiler doğrudur?
+
+I. Her yuvarlak ünlü aynı zamanda geniştir.
+II. Her ince ünlünün kalın bir karşılığı vardır.
+III. Türkçede bütün ötümsüz ünsüzlerin ötümlü karşılığı vardır.
+IV. Bir sözcük büyük ünlü uyumuna uyarken küçük ünlü uyumuna aykırı olabilir.`,
+    options: [
+      "I ve II",
+      "II ve III",
+      "II ve IV",
+      "I, III ve IV",
+      "II, III ve IV"
+    ],
+    answer: "C"
+  },
+
+  {
+    text: `p : b = t : d = ç : c = ş : ?
+
+Bu ses ilişkisine göre soru işaretinin yerine hangi ses getirilmelidir?`,
+    options: ["s", "z", "g", "j", "v"],
+    answer: "D"
+  },
+
+  {
+    text: `Bir sözcüğün ünlüleri sırasıyla şu özellikleri taşımaktadır.
+
+Birinci ünlü → Kalın, yuvarlak, geniş
+İkinci ünlü → Kalın, yuvarlak, dar
+Üçüncü ünlü → Kalın, düz, geniş
+
+Bu sözcük aşağıdakilerden hangisi olabilir?`,
+    options: [
+      "Yumurtacı",
+      "Okullar",
+      "Çocukluk",
+      "Yolculuk",
+      "Korkuluk"
+    ],
+    answer: "B"
+  },
+
+  {
+    text: `“Entellektüel birikimiyle dikkat çeken profesör, konferansta teknolojinin insan psikolojisi üzerindeki etkilerini orjinal dökümanlarla açıklamaya çalıştı.”
+
+Bu cümlede kaç sözcüğün yazımı yanlıştır?`,
+    options: ["1", "2", "3", "4", "5"],
+    answer: "C"
+  },
+
+  {
+    text: `Sözcüklerle ses olaylarının doğru eşleştirmesi hangisidir?`,
+
+    table: `
+      <table>
+        <tbody>
+          <tr><td>I. Daracık</td><td>a. Ünsüz düşmesi</td></tr>
+          <tr><td>II. Alnım</td><td>b. Ünsüz türemesi</td></tr>
+          <tr><td>III. Ufacık</td><td>c. Ünlü daralması</td></tr>
+          <tr><td>IV. Reddediyor</td><td>d. Ünlü türemesi</td></tr>
+          <tr><td>V. Başlıyor</td><td>e. Ünlü düşmesi</td></tr>
+        </tbody>
+      </table>
+    `,
+
+    options: [
+      "I-d, II-e, III-a, IV-b, V-c",
+      "I-a, II-e, III-d, IV-b, V-c",
+      "I-d, II-a, III-e, IV-c, V-b",
+      "I-b, II-e, III-a, IV-d, V-c",
+      "I-d, II-c, III-a, IV-b, V-e"
+    ],
+    answer: "A"
+  },
+
+  {
+    text: `Bir sözcük üç hecelidir ve her iki ünlü uyumuna da uyar. Bütün ünlüleri yuvarlaktır. Hem ötümlü hem de ötümsüz ünsüz içerir. İlk ünlüsü geniş, diğer ünlüleri dardır.
+
+Bu sözcük hangisidir?`,
+    options: [
+      "Üzüntü",
+      "Gözlükçü",
+      "Yumurta",
+      "Görüntüler",
+      "Çocuklar"
+    ],
+    answer: "B"
   }
 
-  // CEVAP KONTROLÜ
+];
 
-  function choose(key, button) {
+// =====================================
+// OYUN DEĞİŞKENLERİ
+// =====================================
 
-    if (solved) return;
+let index = 0;
+let firstTryCorrect = 0;
+let attemptedWrong = false;
+let solved = false;
 
-    const correctAnswer = situations[index].answer;
+const letters = ["A", "B", "C", "D", "E"];
 
-    // Yanlış: Kırmızı yanıp söner
+const counter = document.getElementById("counter");
+const score = document.getElementById("score");
+const barFill = document.getElementById("barFill");
+const caseText = document.getElementById("caseText");
+const sectionName = document.getElementById("sectionName");
+const questionTable = document.getElementById("questionTable");
+const options = document.getElementById("options");
+const feedback = document.getElementById("feedback");
+const next = document.getElementById("next");
 
-    if (key !== correctAnswer) {
 
-      attemptedWrong = true;
+// =====================================
+// SORUYU GÖSTER
+// =====================================
 
-      button.classList.add("wrong");
+function showQuestion() {
 
-      clearTimeout(button.flashTimer);
+  solved = false;
+  attemptedWrong = false;
+  next.disabled = true;
 
-      button.flashTimer = setTimeout(() => {
-        button.classList.remove("wrong");
-      }, 750);
+  const question = questions[index];
 
-      next.disabled = true;
+  next.textContent =
+    index === questions.length - 1
+      ? "Sonucu Gör →"
+      : "Sonraki";
 
-      return;
-    }
+  counter.textContent =
+    `Soru ${index + 1} / ${questions.length}`;
 
-    // Doğru: Yeşil kalır
+  score.textContent =
+    `İlk denemede doğru: ${firstTryCorrect}`;
 
-    solved = true;
+  barFill.style.width =
+    `${index / questions.length * 100}%`;
 
-    if (!attemptedWrong) {
-      firstTryCorrect++;
-    }
-
-    button.classList.remove("wrong");
-    button.classList.add("correct");
-
-    score.textContent =
-      `İlk denemede doğru: ${firstTryCorrect}`;
-
-    [...options.children].forEach(option => {
-      option.disabled = true;
-    });
-
-    next.disabled = false;
+  if (index < 10) {
+    sectionName.textContent = "TEST 1 / Ses Bilgisi";
+  } else if (index < 20) {
+    sectionName.textContent = "TEST 2 / İleri Düzey Ses Bilgisi";
+  } else if (index < 35) {
+    sectionName.textContent = "TEST 3 / Ses Bilgisi ve Yazım";
+  } else {
+    sectionName.textContent = "TEST 4 / Karma Sorular";
   }
 
-  // SONRAKİ DURUM
+  caseText.textContent = question.text;
 
-  next.addEventListener("click", () => {
+  questionTable.innerHTML = question.table
+    ? `<div class="table-wrap">${question.table}</div>`
+    : "";
 
-    if (!solved) return;
+  feedback.textContent = "";
+  feedback.className = "feedback";
 
-    index++;
+  options.replaceChildren();
 
-    if (index < situations.length) {
+  question.options.forEach((option, i) => {
 
-      showSituation();
+    const button = document.createElement("button");
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+    button.type = "button";
+    button.className = "option";
 
-    } else {
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = letters[i];
 
-      showResult();
+    const label = document.createElement("span");
+    label.textContent = option;
 
-    }
+    button.append(letter, label);
+
+    button.addEventListener("click", () => {
+      choose(letters[i], button);
+    });
+
+    options.append(button);
+
   });
 
-  // SONUÇ EKRANI
+}
 
-  function showResult() {
 
-    document.getElementById("game").style.display = "none";
+// =====================================
+// CEVAP KONTROLÜ
+// =====================================
 
-    document.getElementById("finish").style.display = "block";
+function choose(key, button) {
 
-    counter.textContent =
-      `Durum ${situations.length} / ${situations.length}`;
+  if (solved) return;
 
-    barFill.style.width = "100%";
+  const correctAnswer = questions[index].answer;
 
-    const result = document.getElementById("result");
+  // YANLIŞ CEVAP: KIRMIZI YANIP SÖNER
 
-    if (firstTryCorrect === situations.length) {
+  if (key !== correctAnswer) {
 
-      result.textContent =
-        "Tebrikler! Tüm durumları ilk denemede doğru yanıtladınız!";
+    attemptedWrong = true;
 
-      result.className = "perfect-message";
+    button.classList.add("wrong");
 
-    } else {
+    clearTimeout(button.flashTimer);
 
-      result.textContent =
-        `${situations.length} durumu tamamladınız. İlk denemede ${firstTryCorrect} doğru yanıt verdiniz.`;
+    button.flashTimer = setTimeout(() => {
+      button.classList.remove("wrong");
+    }, 750);
 
-      result.className = "";
+    feedback.textContent = "Yanlış. Tekrar deneyin.";
+    feedback.className = "feedback bad";
 
-    }
+    next.disabled = true;
+
+    return;
+
+  }
+
+  // DOĞRU CEVAP: YEŞİL KALIR
+
+  solved = true;
+
+  if (!attemptedWrong) {
+    firstTryCorrect++;
+  }
+
+  [...options.children].forEach(option => {
+
+    clearTimeout(option.flashTimer);
+
+    option.classList.remove("wrong");
+    option.disabled = true;
+
+  });
+
+  button.classList.add("correct");
+
+  score.textContent =
+    `İlk denemede doğru: ${firstTryCorrect}`;
+
+  feedback.textContent = "Doğru!";
+  feedback.className = "feedback good";
+
+  barFill.style.width =
+    `${(index + 1) / questions.length * 100}%`;
+
+  next.disabled = false;
+
+}
+
+
+// =====================================
+// SONRAKİ SORU
+// =====================================
+
+next.addEventListener("click", () => {
+
+  if (!solved) return;
+
+  index++;
+
+  if (index < questions.length) {
+
+    showQuestion();
 
     window.scrollTo({
       top: 0,
       behavior: "smooth"
     });
+
+  } else {
+
+    showResult();
+
   }
 
-  // YENİDEN BAŞLA
+});
 
-  document.getElementById("restart")
-    .addEventListener("click", () => {
 
-      index = 0;
-      firstTryCorrect = 0;
-      attemptedWrong = false;
-      solved = false;
+// =====================================
+// SONUÇ EKRANI
+// =====================================
 
-      document.getElementById("game").style.display = "block";
-      document.getElementById("finish").style.display = "none";
+function showResult() {
 
-      showSituation();
+  document.getElementById("game").style.display = "none";
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+  document.getElementById("finish").style.display = "block";
+
+  counter.textContent =
+    `Soru ${questions.length} / ${questions.length}`;
+
+  barFill.style.width = "100%";
+
+  const result = document.getElementById("result");
+
+  const wrong = questions.length - firstTryCorrect;
+
+  const percentage =
+    (firstTryCorrect / questions.length * 100)
+      .toLocaleString("tr-TR", {
+        maximumFractionDigits: 2
       });
 
+  if (firstTryCorrect === questions.length) {
+
+    result.textContent =
+      "Tebrikler! Tüm soruları ilk denemede doğru yanıtladınız!";
+
+    result.className = "perfect-message";
+
+  } else {
+
+    result.textContent =
+      `${questions.length} soruyu tamamladınız.
+
+İlk denemede doğru: ${firstTryCorrect}
+İlk denemede yanlış: ${wrong}
+Başarı oranı: %${percentage}`;
+
+    result.className = "";
+
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// =====================================
+// YENİDEN BAŞLA
+// =====================================
+
+document.getElementById("restart")
+  .addEventListener("click", () => {
+
+    index = 0;
+    firstTryCorrect = 0;
+    attemptedWrong = false;
+    solved = false;
+
+    document.getElementById("game").style.display = "block";
+
+    document.getElementById("finish").style.display = "none";
+
+    showQuestion();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
     });
 
-  showSituation();
+  });
+
+
+// TESTİ BAŞLAT
+
+showQuestion();
 
 </script>
 
