@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -7,7 +6,6 @@
 
 <title>Ses Bilgisi Testi</title>
 
-<!-- Türk bayrağı sekme ikonu -->
 <link rel="icon" type="image/x-icon" href="./gantep.ico?v=2">
 
 <style>
@@ -273,7 +271,7 @@
 <main>
 
   <section class="status">
-    <span id="counter">Soru 1 / 45</span>
+    <span id="counter">Soru 1 / 35</span>
     <span id="score">İlk denemede doğru: 0</span>
   </section>
 
@@ -340,25 +338,18 @@ const questions = [
   {
     text: `“Sabahın erken saatlerinde uyandığımda (I) göğsümde (II) tuhaf bir ağrı hissettim (III). Pencereyi açtım (IV) ve bir an dengemi kaybettim (V).”
 
-Numaralanmış sözcüklerin hangisinde diğerlerinden daha fazla farklı ses olayı vardır?`,
-    options: ["I", "II", "III", "IV", "V"],
+Numaralanmış sözcüklerin hangisinde diğerlerinden daha fazla ses olayı vardır?`,
+    options: [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V"
+    ],
     answer: "E"
   },
 
   // SORU 3
-  {
-    text: `Hangi sözcükte ünlü daralması yoktur?`,
-    options: [
-      "Söylüyor",
-      "Bekliyor",
-      "Yiyecek",
-      "Okuyor",
-      "Anlamıyor"
-    ],
-    answer: "D"
-  },
-
-  // SORU 4
   {
     text: `Hangi sözcük çiftinde aynı ses olayı gerçekleşmemiştir?`,
     options: [
@@ -371,7 +362,7 @@ Numaralanmış sözcüklerin hangisinde diğerlerinden daha fazla farklı ses ol
     answer: "E"
   },
 
-  // SORU 5
+  // SORU 4
   {
     text: `“Çocuğun küçücük ellerini tuttuğumda kalbimin hızla çarptığını hissettim.”
 
@@ -386,7 +377,7 @@ Bu cümlede aşağıdaki ses olaylarından hangisi yoktur?`,
     answer: "E"
   },
 
-  // SORU 6
+  // SORU 5
   {
     text: `Hangi sözcük büyük ünlü uyumuna uyduğu hâlde küçük ünlü uyumuna uymaz?`,
     options: [
@@ -399,7 +390,7 @@ Bu cümlede aşağıdaki ses olaylarından hangisi yoktur?`,
     answer: "B"
   },
 
-  // SORU 7
+  // SORU 6
   {
     text: `Hangi sözcükte hem ünsüz benzeşmesi hem de ünsüz yumuşaması gerçekleşmiştir?`,
     options: [
@@ -412,7 +403,7 @@ Bu cümlede aşağıdaki ses olaylarından hangisi yoktur?`,
     answer: "A"
   },
 
-  // SORU 8
+  // SORU 7
   {
     text: `Hangi sözcük ünlüyle başlayan bir ek aldığında ünsüz yumuşamasına uğramaz?`,
     options: [
@@ -425,7 +416,7 @@ Bu cümlede aşağıdaki ses olaylarından hangisi yoktur?`,
     answer: "C"
   },
 
-  // SORU 9
+  // SORU 8
   {
     text: `I. Sapasağlam
 II. Biricik
@@ -444,7 +435,7 @@ Numaralanmış sözcüklerin hangilerinde ünlü türemesi vardır?`,
     answer: "E"
   },
 
-  // SORU 10
+  // SORU 9
   {
     text: `“Kaybettiğim yılların ardından geçmişimi düşünüyor, yaptığım hataları affetmeye çalışıyordum.”
 
@@ -463,29 +454,7 @@ Bu cümledeki ses olaylarından hangisi yanlış örneklendirilmiştir?`,
 // TEST 2 — İLERİ DÜZEY SES BİLGİSİ
 // =====================================
 
-  // SORU 11
-  {
-    text: `“Kaybettiğimiz değerlerin farkına vardığımızda onları yeniden kazanmanın sandığımızdan çok daha güç olduğunu hissettik.”
-
-Bu cümlede ünlü düşmesi, ünsüz yumuşaması, ünsüz benzeşmesi, ünsüz türemesi, ünlü daralması ve ünsüz düşmesi olaylarından kaç farklı türün örneği vardır?`,
-    options: ["2", "3", "4", "5", "6"],
-    answer: "C"
-  },
-
-  // SORU 12
-  {
-    text: `Hangi sözcükte ünlü daralması diğerlerinden farklı bir biçimbirimde gerçekleşmiştir?`,
-    options: [
-      "Bekliyor",
-      "Söylüyor",
-      "Anlamıyor",
-      "Özlüyor",
-      "Başlıyor"
-    ],
-    answer: "C"
-  },
-
-  // SORU 13
+  // SORU 10
   {
     text: `Hangi sözcükte üç farklı ses olayı bir arada gerçekleşmiştir?`,
     options: [
@@ -498,20 +467,7 @@ Bu cümlede ünlü düşmesi, ünsüz yumuşaması, ünsüz benzeşmesi, ünsüz
     answer: "D"
   },
 
-  // SORU 14
-  {
-    text: `I. Yalnız
-II. Yanlış
-III. Çevrilmek
-IV. Kahvaltı
-V. Gönlüm
-
-Hangi sözcükte ünlü düşmesi iki sözcüğün birleşmesi sonucunda gerçekleşmiştir?`,
-    options: ["I", "II", "III", "IV", "V"],
-    answer: "D"
-  },
-
-  // SORU 15
+  // SORU 11
   {
     text: `“İnsan, geçmişte yaptığı hataları düşündükçe geleceğe daha dikkatli bakmayı öğreniyor.”
 
@@ -526,7 +482,7 @@ Bu cümleyle ilgili aşağıdaki yargılardan hangisi yanlıştır?`,
     answer: "E"
   },
 
-  // SORU 16
+  // SORU 12
   {
     text: `Hangi seçenekteki sözcüklerin üçü de büyük ünlü uyumuna uymakta, küçük ünlü uyumuna uymamaktadır?`,
     options: [
@@ -539,7 +495,7 @@ Bu cümleyle ilgili aşağıdaki yargılardan hangisi yanlıştır?`,
     answer: "A"
   },
 
-  // SORU 17
+  // SORU 13
   {
     text: `I. Deyince
 II. Yiyecek
@@ -559,7 +515,7 @@ Hangi sözcüklerde yazıya yansıyan ünlü daralması vardır?`,
     answer: "B"
   },
 
-  // SORU 18
+  // SORU 14
   {
     text: `“Küçücük bir odada, sıcacık sobanın yanında oturmuş, biricik kardeşimin gelişini bekliyordum.”
 
@@ -574,7 +530,7 @@ Bu cümledeki ses olaylarıyla ilgili hangi yargı yanlıştır?`,
     answer: "E"
   },
 
-  // SORU 19
+  // SORU 15
   {
     text: `Hangi çiftte birinci sözcük tek heceli olmasına rağmen yumuşamakta, ikinci sözcük ise çok heceli olmasına rağmen yumuşamamaktadır?`,
     options: [
@@ -587,7 +543,7 @@ Bu cümledeki ses olaylarıyla ilgili hangi yargı yanlıştır?`,
     answer: "C"
   },
 
-  // SORU 20
+  // SORU 16
   {
     text: `“Kaybettiğini (I) düşündüğü (II) fırsatları yeniden elde etmek isteyen genç, küçücük (III) ayrıntıları bile dikkatle inceliyor (IV), yaptığı hataları affettiği (V) insanlarla yeniden görüşüyordu.”
 
@@ -606,14 +562,20 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
 // TEST 3 — SES BİLGİSİ VE YAZIM
 // =====================================
 
-  // SORU 21
+  // SORU 17
   {
     text: `/e/ ünlüsü sırasıyla yuvarlaklaşır, daralır, art damaksıllaşır ve düzleşirse hangi ünlüye dönüşür?`,
-    options: ["a", "ı", "i", "u", "ü"],
+    options: [
+      "a",
+      "ı",
+      "i",
+      "u",
+      "ü"
+    ],
     answer: "B"
   },
 
-  // SORU 22
+  // SORU 18
   {
     text: `Hangi ünsüz çifti yalnızca ötümlülük ve ötümsüzlük bakımından birbirinden ayrılır?`,
     options: [
@@ -626,7 +588,7 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
     answer: "C"
   },
 
-  // SORU 23
+  // SORU 19
   {
     text: `Hangi sözcüğün bütün ünlüleri ön damaksıl, yuvarlak ve dardır?`,
     options: [
@@ -639,7 +601,7 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
     answer: "B"
   },
 
-  // SORU 24
+  // SORU 20
   {
     text: `Hangi ses değişiminde ünlünün üç temel niteliği de değişmiştir?`,
     options: [
@@ -652,47 +614,33 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
     answer: "A"
   },
 
-  // SORU 25
+  // SORU 21
   {
     text: `“Çift dudak, ötümlü, süreksiz-patlayıcı, ağız ünsüzü” özelliklerini taşıyan ses birimi hangisidir?`,
-    options: ["m", "p", "v", "b", "d"],
-    answer: "D"
-  },
-
-  // SORU 26
-  {
-    text: `Hangi sözcük büyük ünlü uyumuna aykırı olduğu hâlde küçük ünlü uyumuna uygundur?`,
     options: [
-      "Yağmur",
-      "Çamur",
-      "Kardeş",
-      "Kavun",
-      "Boyunduruk"
-    ],
-    answer: "C"
-  },
-
-  // SORU 27
-  {
-    text: `Hangi sözcükte ünlü daralması olumsuzluk ekinin şimdiki zaman ekiyle birleşmesi sonucunda gerçekleşmiştir?`,
-    options: [
-      "Dinliyor",
-      "Oynuyor",
-      "Söylüyor",
-      "Bilmiyor",
-      "Bekliyor"
+      "m",
+      "p",
+      "v",
+      "b",
+      "d"
     ],
     answer: "D"
   },
 
-  // SORU 28
+  // SORU 22
   {
     text: `/ö/ ünlüsünün yalnızca dilin yatay konumu ve ağız açıklığı bakımından özellikleri değiştirilirse hangi ünlü elde edilir?`,
-    options: ["a", "e", "u", "ü", "ı"],
+    options: [
+      "a",
+      "e",
+      "u",
+      "ü",
+      "ı"
+    ],
     answer: "C"
   },
 
-  // SORU 29
+  // SORU 23
   {
     text: `Hangi sözcüğün bütün ünsüzleri ötümsüzdür?`,
     options: [
@@ -705,20 +653,7 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
     answer: "C"
   },
 
-  // SORU 30
-  {
-    text: `“Devir- → devril-” örneğindeki ses olayı, oluşum nedeni bakımından hangisiyle aynıdır?`,
-    options: [
-      "Af + et- → affet-",
-      "Çevir- + il- → çevril-",
-      "Kahve + altı → kahvaltı",
-      "Küçük + cük → küçücük",
-      "His + et- → hisset-"
-    ],
-    answer: "B"
-  },
-
-  // SORU 31
+  // SORU 24
   {
     text: `Aşağıdaki sözcüklerden hangisinin yazımı yanlıştır?`,
     options: [
@@ -731,7 +666,7 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
     answer: "D"
   },
 
-  // SORU 32
+  // SORU 25
   {
     text: `Hangi seçenekte her iki sözcüğün de yazımı yanlıştır?`,
     options: [
@@ -744,7 +679,7 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
     answer: "B"
   },
 
-  // SORU 33
+  // SORU 26
   {
     text: `Hangi cümlede düzeltme işareti yanlış kullanılmıştır?`,
     options: [
@@ -757,23 +692,16 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
     answer: "C"
   },
 
-  // SORU 34
-  {
-    text: `Hangi sözcük çiftinde düzeltme işareti, sözcüklerin anlamlarını birbirinden ayırmak amacıyla kullanılmamıştır?`,
-    options: [
-      "Hala – Hâlâ",
-      "Adet – Âdet",
-      "Alem – Âlem",
-      "Kar – Kâr",
-      "Kâğıt – Kâtip"
-    ],
-    answer: "E"
-  },
-
-  // SORU 35
+  // SORU 27
   {
     text: `Hangi ses birimi /ş/ sesiyle oluşum yeri ve oluşum biçimi bakımından aynı, ses tellerinin titreşimi bakımından farklıdır?`,
-    options: ["s", "z", "ç", "j", "c"],
+    options: [
+      "s",
+      "z",
+      "ç",
+      "j",
+      "c"
+    ],
     answer: "D"
   },
 
@@ -781,51 +709,7 @@ Numaralanmış sözcüklerdeki farklı ses olaylarının sayısı sırasıyla ha
 // TEST 4 — KARMA SORULAR
 // =====================================
 
-  // SORU 36
-  {
-    text: `/i/ → X → /o/ → Y → /ı/
-
-Her aşamada ünlünün yalnızca bir niteliği değişmektedir. X ve Y yerine hangi ünlüler gelmelidir?`,
-    options: [
-      "ü – a",
-      "e – u",
-      "ö – a",
-      "ı – u",
-      "Yukarıdakilerin hiçbiri"
-    ],
-    answer: "E"
-  },
-
-  // SORU 37
-  {
-    text: `Hangi sözcüğün özellikleri yanlış gösterilmiştir?
-
-(+ uygun, − aykırı)`,
-
-    table: `
-      <table>
-        <thead>
-          <tr>
-            <th>Sözcük</th>
-            <th>Büyük ünlü uyumu</th>
-            <th>Küçük ünlü uyumu</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>I. Kavuk</td><td>+</td><td>−</td></tr>
-          <tr><td>II. Elma</td><td>−</td><td>+</td></tr>
-          <tr><td>III. Yürek</td><td>+</td><td>+</td></tr>
-          <tr><td>IV. Çamur</td><td>−</td><td>−</td></tr>
-          <tr><td>V. Yumurta</td><td>+</td><td>+</td></tr>
-        </tbody>
-      </table>
-    `,
-
-    options: ["I", "II", "III", "IV", "V"],
-    answer: "D"
-  },
-
-  // SORU 38
+  // SORU 28
   {
     text: `/m/, /n/, /b/, /d/, /z/ ses birimlerinin tamamında bulunan ortak özellik hangisidir?`,
     options: [
@@ -838,7 +722,7 @@ Her aşamada ünlünün yalnızca bir niteliği değişmektedir. X ve Y yerine h
     answer: "C"
   },
 
-  // SORU 39
+  // SORU 29
   {
     text: `Bir öğrenci aşağıdaki çözümlemelerin hangisinde hata yapmıştır?
 
@@ -847,11 +731,17 @@ II. Çevrildi → Ünlü düşmesi
 III. Okuyacak → Ünlü daralması
 IV. Geçidi → Ünsüz yumuşaması
 V. Seçkin → Ünsüz benzeşmesi`,
-    options: ["I", "II", "III", "IV", "V"],
+    options: [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V"
+    ],
     answer: "C"
   },
 
-  // SORU 40
+  // SORU 30
   {
     text: `Türkçenin ses özellikleriyle ilgili hangi bilgiler doğrudur?
 
@@ -869,16 +759,22 @@ IV. Bir sözcük büyük ünlü uyumuna uyarken küçük ünlü uyumuna aykırı
     answer: "C"
   },
 
-  // SORU 41
+  // SORU 31
   {
     text: `p : b = t : d = ç : c = ş : ?
 
 Bu ses ilişkisine göre soru işaretinin yerine hangi ses getirilmelidir?`,
-    options: ["s", "z", "g", "j", "v"],
+    options: [
+      "s",
+      "z",
+      "g",
+      "j",
+      "v"
+    ],
     answer: "D"
   },
 
-  // SORU 42
+  // SORU 32
   {
     text: `Bir sözcüğün ünlüleri sırasıyla şu özellikleri taşımaktadır.
 
@@ -897,27 +793,48 @@ Bu sözcük aşağıdakilerden hangisi olabilir?`,
     answer: "B"
   },
 
-  // SORU 43
+  // SORU 33
   {
     text: `“Entellektüel birikimiyle dikkat çeken profesör, konferansta teknolojinin insan psikolojisi üzerindeki etkilerini orjinal dökümanlarla açıklamaya çalıştı.”
 
 Bu cümlede kaç sözcüğün yazımı yanlıştır?`,
-    options: ["1", "2", "3", "4", "5"],
+    options: [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
     answer: "C"
   },
 
-  // SORU 44
+  // SORU 34
   {
     text: `Sözcüklerle ses olaylarının doğru eşleştirmesi hangisidir?`,
 
     table: `
       <table>
         <tbody>
-          <tr><td>I. Daracık</td><td>a. Ünsüz düşmesi</td></tr>
-          <tr><td>II. Alnım</td><td>b. Ünsüz türemesi</td></tr>
-          <tr><td>III. Ufacık</td><td>c. Ünlü daralması</td></tr>
-          <tr><td>IV. Reddediyor</td><td>d. Ünlü türemesi</td></tr>
-          <tr><td>V. Başlıyor</td><td>e. Ünlü düşmesi</td></tr>
+          <tr>
+            <td>I. Daracık</td>
+            <td>a. Ünsüz düşmesi</td>
+          </tr>
+          <tr>
+            <td>II. Boynum</td>
+            <td>b. Ünsüz türemesi</td>
+          </tr>
+          <tr>
+            <td>III. Ufacık</td>
+            <td>c. Ünlü daralması</td>
+          </tr>
+          <tr>
+            <td>IV. Reddediyor</td>
+            <td>d. Ünlü türemesi</td>
+          </tr>
+          <tr>
+            <td>V. Başlıyor</td>
+            <td>e. Ünlü düşmesi</td>
+          </tr>
         </tbody>
       </table>
     `,
@@ -932,7 +849,7 @@ Bu cümlede kaç sözcüğün yazımı yanlıştır?`,
     answer: "A"
   },
 
-  // SORU 45
+  // SORU 35
   {
     text: `Bir sözcük üç hecelidir ve her iki ünlü uyumuna da uyar. Bütün ünlüleri yuvarlaktır. Hem ötümlü hem de ötümsüz ünsüz içerir. İlk ünlüsü geniş, diğer ünlüleri dardır.
 
@@ -950,7 +867,7 @@ Bu sözcük hangisidir?`,
 ];
 
 // =====================================
-// OYUN DEĞİŞKENLERİ
+// DEĞİŞKENLER
 // =====================================
 
 let index = 0;
@@ -969,7 +886,6 @@ const questionTable = document.getElementById("questionTable");
 const options = document.getElementById("options");
 const feedback = document.getElementById("feedback");
 const next = document.getElementById("next");
-
 
 // =====================================
 // SORUYU GÖSTER
@@ -997,14 +913,26 @@ function showQuestion() {
   barFill.style.width =
     `${index / questions.length * 100}%`;
 
-  if (index < 10) {
-    sectionName.textContent = "TEST 1 / Ses Bilgisi";
-  } else if (index < 20) {
-    sectionName.textContent = "TEST 2 / İleri Düzey Ses Bilgisi";
-  } else if (index < 35) {
-    sectionName.textContent = "TEST 3 / Ses Bilgisi ve Yazım";
+  if (index < 9) {
+
+    sectionName.textContent =
+      "TEST 1 / Ses Bilgisi";
+
+  } else if (index < 16) {
+
+    sectionName.textContent =
+      "TEST 2 / İleri Düzey Ses Bilgisi";
+
+  } else if (index < 27) {
+
+    sectionName.textContent =
+      "TEST 3 / Ses Bilgisi ve Yazım";
+
   } else {
-    sectionName.textContent = "TEST 4 / Karma Sorular";
+
+    sectionName.textContent =
+      "TEST 4 / Karma Sorular";
+
   }
 
   caseText.textContent = question.text;
@@ -1043,7 +971,6 @@ function showQuestion() {
   });
 
 }
-
 
 // =====================================
 // CEVAP KONTROLÜ
@@ -1110,7 +1037,6 @@ function choose(key, button) {
 
 }
 
-
 // =====================================
 // SONRAKİ SORU
 // =====================================
@@ -1137,7 +1063,6 @@ next.addEventListener("click", () => {
   }
 
 });
-
 
 // =====================================
 // SONUÇ EKRANI
@@ -1191,7 +1116,6 @@ Başarı oranı: %${percentage}`;
 
 }
 
-
 // =====================================
 // YENİDEN BAŞLA
 // =====================================
@@ -1216,12 +1140,10 @@ document.getElementById("restart")
 
   });
 
-
 // TESTİ BAŞLAT
 
 showQuestion();
 
 </script>
-
 </body>
 </html>
